@@ -23,5 +23,5 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: 24
-      - name: Sjekk lenker, filer og sideoppsett
-        run: node --test .github/sider.test.mjs
+      - name: Sjekk lenker, filer, sideoppsett og feilrapporter
+        run: node --test .github/sider.test.mjs .github/feil.test.mjs
