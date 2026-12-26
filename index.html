@@ -114,7 +114,7 @@
     // Besøksmåling med GoatCounter, uten informasjonskapsler. Tom konto = ingen måling.
     // Vi bruker ikke count.js, for den sender med alt etter «?» i adressen, også rom- og utfordringskoder.
     (function () {
-      var konto = '';
+      var konto = 'vinterset';
       if (!konto || location.hostname !== 'vinterset.no' || navigator.webdriver) return;
       var fra = '';
       try { fra = new URL(document.referrer).origin; } catch (e) { /* ingen henviser */ }
