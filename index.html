@@ -110,5 +110,18 @@
   </footer>
 
   <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+  <script>
+    // Besøksmåling med GoatCounter, uten informasjonskapsler. Tom konto = ingen måling.
+    // Vi bruker ikke count.js, for den sender med alt etter «?» i adressen, også rom- og utfordringskoder.
+    (function () {
+      var konto = 'vinterset';
+      if (!konto || location.hostname !== 'vinterset.no' || navigator.webdriver) return;
+      var fra = '';
+      try { fra = new URL(document.referrer).origin; } catch (e) { /* ingen henviser */ }
+      if (fra === location.origin) fra = '';
+      var data = { p: '/vinterset.no' + location.pathname, t: document.title, r: fra, s: screen.width, rnd: Math.random().toString(36).slice(2, 7) };
+      new Image().src = 'https://' + konto + '.goatcounter.com/count?' + new URLSearchParams(data);
+    })();
+  </script>
 </body>
 </html>
